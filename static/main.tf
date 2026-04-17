@@ -32,6 +32,15 @@ locals {
   site_files = fileset("./site", "**")
 }
 
+resource "google_storage_object_access_control" "public_access" {
+  for_each = google_storage_bucket_object.files
+
+  object = each.value.name
+  bucket = google_storage_bucket.website.name
+  role   = "READER"
+  entity = "allUsers"
+}
+
 resource "google_storage_bucket_object" "files" {
   for_each = local.site_files
   name     = each.value
@@ -47,3 +56,5 @@ output "website_endpoint" {
   description = "URL to access the website (may be private in lab)"
   value       = "http://${google_storage_bucket.website.name}.storage.googleapis.com/index.html"
 }
+
+
