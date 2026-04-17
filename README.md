@@ -15,7 +15,7 @@ after setup ypu can run below command
 ```
 gcloud config list
 ```
-````
+```
 gcloud compute instances list  # list of compute engines 
 ```
 Ex:
